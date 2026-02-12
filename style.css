@@ -1,0 +1,134 @@
+  body {
+    margin: 0;
+    height: 100vh;
+    background: #2b0044;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+}
+
+/* SOBRE */
+
+.envelope {
+    position: relative;
+    width: 300px;
+    height: 180px;
+    background: #e6d5c3;
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    perspective: 1000px;
+}
+
+.flap {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 100px solid #d8c3af;
+    top: 0;
+    transform-origin: top;
+    transition: transform 0.8s ease;
+    z-index: 2;
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+}
+
+.heart-seal {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: red;
+    transform: rotate(45deg);
+    top: 70px;
+    left: 130px;
+    z-index: 3;
+}
+
+.heart-seal::before,
+.heart-seal::after {
+    content: "";
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: red;
+    border-radius: 50%;
+}
+
+.heart-seal::before {
+    top: -20px;
+    left: 0;
+}
+
+.heart-seal::after {
+    left: -20px;
+    top: 0;
+}
+
+.open-text {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    top: 120px;
+    color: #333;
+    font-weight: bold;
+}
+
+/* CARTA */
+
+.letter {
+    display: none;
+    margin-top: 40px;
+    color: white;
+}
+
+h1 {
+    font-size: 2.5rem;
+    text-shadow: 0 0 15px #b266ff;
+}
+
+button {
+    padding: 12px 30px;
+    margin: 15px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#yesBtn {
+    background: #b266ff;
+    box-shadow: 0 0 15px #b266ff;
+    color: white;
+}
+
+#yesBtn:hover {
+    transform: scale(1.1);
+}
+
+#noBtn {
+    background: #4d004d;
+    color: white;
+    position: relative;
+}
+
+/* CORAZONES */
+
+.heart {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: #b266ff;
+    transform: rotate(45deg);
+    animation: float 3s linear forwards;
+}
